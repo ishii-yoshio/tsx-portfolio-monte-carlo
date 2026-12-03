@@ -6,7 +6,7 @@ def clean_prices(prices: pd.DataFrame) -> pd.DataFrame:
     """Check for empty tickers and drop dates with any missing price."""
     empty = prices.columns[prices.isna().all()]
     if len(empty) > 0:
-        #raise ValueError(f"No data returned for: {list(empty)}")
+        raise ValueError(f"No data returned for: {list(empty)}")
 
     return prices.dropna()
 

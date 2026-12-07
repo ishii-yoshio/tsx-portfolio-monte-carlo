@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from mcportfolio.metrics import portfolio_stats
-from mcportfolio.optimize import max_sharpe_weights, min_volatility_weights
+from mcportfolio.optimize import efficient_frontier, max_sharpe_weights, min_volatility_weights
 from mcportfolio.simulate import simulate_portfolios
 
 
@@ -33,3 +33,9 @@ def test_min_volatility_beats_every_random_portfolio(returns):
     optimal = portfolio_stats(returns, w, risk_free_rate=0.03)
     random = simulate_portfolios(returns, n_portfolios=10_000, risk_free_rate=0.03, seed=1)
     assert optimal["volatility"] <= random["volatility"].min() + 1e-6
+
+
+def test_frontier_starts_at_min_volatility(returns):
+    frontier = efficient_frontier(returns)
+    lowest = portfolio_stats(returns, min_volatility_weights(returns), risk_free_rate=0.03)
+    assert frontier["volatility"].iloc[0] == pytest.approx(lowest["volatility"], rel=1e-4)

@@ -1,6 +1,7 @@
+import numpy as np
 import pandas as pd
 
-from mcportfolio.metrics import portfolio_stats
+from mcportfolio.metrics import TRADING_DAYS, portfolio_stats
 from mcportfolio.optimize import max_sharpe_weights, min_volatility_weights
 
 
@@ -48,4 +49,47 @@ def run_backtest(returns: pd.DataFrame, split_date: str, risk_free_rate: float) 
         "in_sample": score(train),
         "out_of_sample": out_of_sample,
         "growth": growth,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Step 6b: walk-forward test (re-choose the weights every January)
+# ---------------------------------------------------------------------------
+
+def summarize(daily: pd.DataFrame, risk_free_rate: float) -> pd.DataFrame:
+    """Annual return, volatility, Sharpe and max drawdown for each column of daily returns."""
+    annual_return = daily.mean() * TRADING_DAYS
+    annual_vol = daily.std() * np.sqrt(TRADING_DAYS)
+    growth = (1 + daily).cumprod()
+    return pd.DataFrame({
+        "return": annual_return,
+        "volatility": annual_vol,
+        "sharpe": (annual_return - risk_free_rate) / annual_vol,
+        "max drawdown": growth.apply(max_drawdown),
+    })
+
+
+def walk_forward(returns: pd.DataFrame, lookback_years: int, risk_free_rate: float) -> dict:
+    """Each January, choose weights from the previous `lookback_years` years only,
+    then hold them for that calendar year. Repeat for every year with enough history."""
+    years = returns.index.year
+    first_year = years.min() + lookback_years
+
+    yearly_weights = {}
+    daily_pieces = []
+    for year in range(first_year, years.max() + 1):
+        train = returns.loc[(years >= year - lookback_years) & (years < year)]
+        test = returns.loc[years == year]
+
+        weights = choose_weights(train, risk_free_rate)
+        yearly_weights[year] = weights
+        daily_pieces.append(test @ weights)
+
+    daily = pd.concat(daily_pieces)
+    return {
+        "weights": yearly_weights,                                  # {year: weights table}
+        "daily": daily,                                             # strategy daily returns
+        "growth": 10_000 * (1 + daily).cumprod(),
+        "stats": summarize(daily, risk_free_rate),
+        "by_year": (1 + daily).groupby(daily.index.year).prod() - 1,  # calendar-year returns
     }

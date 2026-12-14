@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from mcportfolio.metrics import daily_returns, portfolio_stats
+from mcportfolio.metrics import daily_returns, portfolio_stats, rate_for
 
 
 def test_daily_returns_by_hand():
@@ -24,3 +24,13 @@ def test_weight_order_does_not_matter():
     stats2 = portfolio_stats(returns, w2, risk_free_rate=0.03)
 
     assert stats1["sharpe"] == pytest.approx(stats2["sharpe"])
+
+
+def test_rate_for_averages_only_the_period():
+    rates = pd.Series(
+        [0.01, 0.02, 0.03, 0.04],
+        index=pd.to_datetime(["2024-01-01", "2024-01-02", "2024-01-03", "2024-01-04"]),
+    )
+    period = pd.to_datetime(["2021-01-01", "2021-06-01", "2021-01-01"])
+
+    assert rate_for(rates, period) == pytest.approx(0.025)

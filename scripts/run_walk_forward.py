@@ -1,15 +1,16 @@
 from pathlib import Path
 
 from mcportfolio.backtest import walk_forward
-from mcportfolio.config import LOOKBACK_YEARS, RISK_FREE_RATE, START, TICKERS
-from mcportfolio.data import load_prices
+from mcportfolio.config import LOOKBACK_YEARS, START, TICKERS
+from mcportfolio.data import load_prices, load_risk_free_rate
 from mcportfolio.metrics import daily_returns
 from mcportfolio.plots import plot_growth
 
 Path("images").mkdir(exist_ok=True)
 
 returns = daily_returns(load_prices(TICKERS, START))
-results = walk_forward(returns, LOOKBACK_YEARS, RISK_FREE_RATE)
+risk_free = load_risk_free_rate(START)
+results = walk_forward(returns, LOOKBACK_YEARS, risk_free)
 
 by_year = results["by_year"]
 first, last = by_year.index.min(), by_year.index.max()

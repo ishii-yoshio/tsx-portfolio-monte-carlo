@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from mcportfolio.metrics import TRADING_DAYS
+from mcportfolio.metrics import TRADING_DAYS, rate_for
 
 
 def random_weights(n_portfolios: int, tickers, seed: int | None = None) -> pd.DataFrame:
@@ -33,5 +33,5 @@ def simulate_portfolios(
     results = weights.copy()
     results["return"] = port_return
     results["volatility"] = port_vol
-    results["sharpe"] = (port_return - risk_free_rate) / port_vol
+    results["sharpe"] = (port_return - rate_for(risk_free_rate, returns.index)) / port_vol
     return results

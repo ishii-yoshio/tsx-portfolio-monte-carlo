@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from mcportfolio.metrics import TRADING_DAYS, portfolio_stats
+from mcportfolio.metrics import TRADING_DAYS, portfolio_stats, rate_for
 from mcportfolio.optimize import max_sharpe_weights, min_volatility_weights
 
 
@@ -64,7 +64,7 @@ def summarize(daily: pd.DataFrame, risk_free_rate: float) -> pd.DataFrame:
     return pd.DataFrame({
         "return": annual_return,
         "volatility": annual_vol,
-        "sharpe": (annual_return - risk_free_rate) / annual_vol,
+        "sharpe": (annual_return - rate_for(risk_free_rate, daily.index)) / annual_vol,
         "max drawdown": growth.apply(max_drawdown),
     })
 

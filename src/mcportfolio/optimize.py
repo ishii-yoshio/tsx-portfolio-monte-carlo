@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 
-from mcportfolio.metrics import TRADING_DAYS
+from mcportfolio.metrics import TRADING_DAYS, rate_for
 
 
 def _annualized(returns: pd.DataFrame):
@@ -30,9 +30,10 @@ def _optimize(returns: pd.DataFrame, objective, extra_constraints=()) -> pd.Seri
 def max_sharpe_weights(returns: pd.DataFrame, risk_free_rate: float) -> pd.Series:
     """The portfolio with the highest possible Sharpe ratio."""
     mean, cov = _annualized(returns)
+    rf = rate_for(risk_free_rate, returns.index)
 
     def negative_sharpe(w):
-        return -(w @ mean - risk_free_rate) / np.sqrt(w @ cov @ w)
+        return -(w @ mean - rf) / np.sqrt(w @ cov @ w)
 
     return _optimize(returns, negative_sharpe)
 

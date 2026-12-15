@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from mcportfolio.data import clean_prices
+from mcportfolio.data import clean_prices, parse_valet
 
 
 def test_drops_dates_with_missing_prices():
@@ -27,3 +27,14 @@ def test_raises_for_ticker_with_no_data():
     # RUN + CHECK: clean_prices should raise a ValueError
     with pytest.raises(ValueError):
         clean_prices(prices)
+
+
+def test_parse_valet_converts_percent_and_skips_blanks():
+    data = {"observations": [
+        {"d": "2024-01-03", "TB.CDN.90D.MID": {"v": "5.00"}},
+        {"d": "2024-01-02", "TB.CDN.90D.MID": {"v": "4.90"}},
+        {"d": "2024-01-04", "TB.CDN.90D.MID": {"v": ""}},
+    ]}
+    rate = parse_valet(data, "TB.CDN.90D.MID")
+    assert rate.tolist() == pytest.approx([0.049, 0.05])     # percent → decimal, blank skipped
+    assert rate.index[0] == pd.Timestamp("2024-01-02")       # sorted by date

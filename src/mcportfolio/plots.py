@@ -78,3 +78,33 @@ def plot_growth(growth: pd.DataFrame, title: str, path=None):
     if path:
         fig.savefig(path, dpi=150, bbox_inches="tight")
     return fig
+
+
+def plot_fan(bands: pd.DataFrame, title: str, path=None):
+    """Fan chart: shaded ranges of simulated outcomes over time, with the median line."""
+    years = bands.index / 252
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+
+    ax.fill_between(years, bands[5], bands[95], color="#cce3fd", linewidth=0)
+    ax.fill_between(years, bands[25], bands[75], color="#84b9f3", linewidth=0)
+    ax.plot(years, bands[50], color="#0f4a96", linewidth=2)
+
+    end = bands.iloc[-1]
+    labels = {95: "95th percentile", 75: "75th", 50: "Median", 25: "25th", 5: "5th percentile"}
+    for pct, name in labels.items():
+        ax.annotate(f"{name}  ${end[pct]:,.0f}", (years[-1], end[pct]), xytext=(8, 0),
+                    textcoords="offset points", va="center", color=INK, fontsize=9)
+
+    start = bands[50].iloc[0]
+    ax.axhline(start, color=MUTED, linewidth=1, linestyle=(0, (4, 3)))
+    ax.annotate(f"Starting value ${start:,.0f}", (0, start), xytext=(4, -12),
+                textcoords="offset points", color=MUTED, fontsize=9)
+
+    _style(ax, title)
+    ax.set_xlabel("Years from today", color=MUTED)
+    ax.set_ylabel("Portfolio value", color=MUTED)
+    ax.yaxis.set_major_formatter(StrMethodFormatter("${x:,.0f}"))
+
+    if path:
+        fig.savefig(path, dpi=150, bbox_inches="tight")
+    return fig

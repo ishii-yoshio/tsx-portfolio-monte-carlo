@@ -89,8 +89,8 @@ python scripts/simulate_future.py
 
 ## Acknowledgements
 
-This project started from the capstone of [Python Programming Fundamentals] (CFA Institute). It is an independent rewrite and extension; no course code, data or materials are included. Beyond the course: Dirichlet sampling, vectorization, the scipy optimizer and efficient frontier, out-of-sample and walk-forward testing, Bank of Canada risk-free rates, future-outcome simulation with VaR and CVaR, and a unit-test suite.
+This project started from the capstone of Python Programming Fundamentals (CFA Institute). It is an independent rewrite and extension; no course code, data or materials are included. Beyond the course: Dirichlet sampling, vectorization, the scipy optimizer and efficient frontier, out-of-sample and walk-forward testing, Bank of Canada risk-free rates, future-outcome simulation with VaR and CVaR, and a unit-test suite.
 
 ## License
 
-MIT © 2026 [AARON ISHII-DUNCAN]
+MIT © 2026 [ishii-yoshio]

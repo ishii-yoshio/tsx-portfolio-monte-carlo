@@ -29,8 +29,8 @@ def test_weight_order_does_not_matter():
 def test_rate_for_averages_only_the_period():
     rates = pd.Series(
         [0.01, 0.02, 0.03, 0.04],
-        index=pd.to_datetime(["2024-01-01", "2024-01-02", "2024-01-03", "2024-01-04"]),
+        index=pd.to_datetime(["2020-01-01", "2021-01-01", "2022-01-01", "2023-01-01"]),
     )
-    period = pd.to_datetime(["2021-01-01", "2021-06-01", "2021-01-01"])
+    period = pd.to_datetime(["2021-01-01", "2021-06-01", "2022-01-01"])
 
     assert rate_for(rates, period) == pytest.approx(0.025)

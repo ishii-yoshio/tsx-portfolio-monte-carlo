@@ -8,7 +8,7 @@ from mcportfolio.metrics import daily_returns, portfolio_stats, rate_for
 def test_daily_returns_by_hand():
     prices = pd.DataFrame({"AAA": [100.0, 110.0, 99.0]})
     result = daily_returns(prices)
-    # 100 → 110 is +10%, then 110 → 99 is −10%
+    # 100 to 110 is +10%, then 110 to 99 is −10%
     assert result["AAA"].tolist() == pytest.approx([0.10, -0.10])
 
 def test_weight_order_does_not_matter():

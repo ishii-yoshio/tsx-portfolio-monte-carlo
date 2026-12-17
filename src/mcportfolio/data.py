@@ -5,7 +5,7 @@ import pandas as pd
 import yfinance as yf
 
 BOC_URL = "https://www.bankofcanada.ca/valet/observations/{series}/json?start_date={start}"
-THREE_MONTH_TBILL = "TB.CDN.90D.MID"   # Government of Canada 3-month treasury bill yield
+THREE_MONTH_TBILL = "TB.CDN.90D.MID"
 
 
 def clean_prices(prices: pd.DataFrame) -> pd.DataFrame:
@@ -31,7 +31,7 @@ def parse_valet(data: dict, series: str) -> pd.Series:
     rates = {}
     for observation in data["observations"]:
         value = observation.get(series, {}).get("v")
-        if value not in (None, ""):                 # skip days with no published value
+        if value not in (None, ""):
             rates[observation["d"]] = float(value) / 100
 
     rate = pd.Series(rates, dtype=float)

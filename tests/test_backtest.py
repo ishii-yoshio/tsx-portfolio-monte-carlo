@@ -21,7 +21,7 @@ def test_split_does_not_overlap(returns):
 
 def test_max_drawdown_by_hand():
     values = pd.Series([100.0, 120.0, 90.0, 110.0])
-    assert max_drawdown(values) == pytest.approx(-0.25)      # 120 → 90 is a 25% fall
+    assert max_drawdown(values) == pytest.approx(-0.25)      # 120 to 90 is a 25% drop
 
 
 def test_weights_ignore_the_future(returns):

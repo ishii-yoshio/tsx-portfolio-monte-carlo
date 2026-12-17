@@ -23,7 +23,7 @@ def _optimize(returns: pd.DataFrame, objective, extra_constraints=()) -> pd.Seri
     if not result.success:
         raise RuntimeError(f"Optimizer failed: {result.message}")
 
-    w = np.clip(result.x, 0, None)                  # tidy tiny negatives like -1e-17
+    w = np.clip(result.x, 0, None)
     return pd.Series(w / w.sum(), index=returns.columns)
 
 

@@ -22,7 +22,7 @@ def choose_weights(train: pd.DataFrame, risk_free_rate: float) -> pd.DataFrame:
 
 def growth_of(returns: pd.DataFrame, weights: pd.DataFrame, start_value: float = 10_000):
     """Value of each portfolio over time (rebalanced daily back to its target weights)."""
-    daily = returns @ weights                       # one column of daily returns per strategy
+    daily = returns @ weights
     return start_value * (1 + daily).cumprod()
 
 
@@ -51,10 +51,6 @@ def run_backtest(returns: pd.DataFrame, split_date: str, risk_free_rate: float) 
         "growth": growth,
     }
 
-
-# ---------------------------------------------------------------------------
-# Step 6b: walk-forward test (re-choose the weights every January)
-# ---------------------------------------------------------------------------
 
 def summarize(daily: pd.DataFrame, risk_free_rate: float) -> pd.DataFrame:
     """Annual return, volatility, Sharpe and max drawdown for each column of daily returns."""
@@ -87,9 +83,9 @@ def walk_forward(returns: pd.DataFrame, lookback_years: int, risk_free_rate: flo
 
     daily = pd.concat(daily_pieces)
     return {
-        "weights": yearly_weights,                                  # {year: weights table}
-        "daily": daily,                                             # strategy daily returns
+        "weights": yearly_weights,
+        "daily": daily,
         "growth": 10_000 * (1 + daily).cumprod(),
         "stats": summarize(daily, risk_free_rate),
-        "by_year": (1 + daily).groupby(daily.index.year).prod() - 1,  # calendar-year returns
+        "by_year": (1 + daily).groupby(daily.index.year).prod() - 1,
     }

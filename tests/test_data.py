@@ -36,5 +36,5 @@ def test_parse_valet_converts_percent_and_skips_blanks():
         {"d": "2024-01-04", "TB.CDN.90D.MID": {"v": ""}},
     ]}
     rate = parse_valet(data, "TB.CDN.90D.MID")
-    assert rate.tolist() == pytest.approx([0.049, 0.05])     # percent → decimal, blank skipped
-    assert rate.index[0] == pd.Timestamp("2024-01-02")       # sorted by date
+    assert rate.tolist() == pytest.approx([0.049, 0.05])     # percent to decimal, blank skipped
+    assert rate.index[0] == pd.Timestamp("2024-01-02")       # sort by date

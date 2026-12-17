@@ -18,7 +18,7 @@ def rate_for(risk_free_rate, index: pd.DatetimeIndex) -> float:
     if not isinstance(risk_free_rate, pd.Series):
         return risk_free_rate
 
-    if index.tz is not None:                       # match time-zone-free rate dates
+    if index.tz is not None:                       # matches time-zone-free rate dates
         index = index.tz_localize(None)
     period = risk_free_rate.loc[index.min():index.max()]
     if period.empty:
@@ -28,7 +28,7 @@ def rate_for(risk_free_rate, index: pd.DatetimeIndex) -> float:
 
 def portfolio_stats(returns: pd.DataFrame, weights: pd.Series, risk_free_rate) -> dict:
     """Annualized return, volatility and Sharpe ratio for one set of weights."""
-    # Line weights up with the return columns BY NAME, not by position
+    # Lines the weights up with the return columns by name and not by position
     w = weights.reindex(returns.columns)
     if w.isna().any():
         raise ValueError(f"Missing weights for: {list(w[w.isna()].index)}")

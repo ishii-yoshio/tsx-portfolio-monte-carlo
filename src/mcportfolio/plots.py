@@ -1,6 +1,6 @@
 import matplotlib
 
-matplotlib.use("Agg")  # draw straight to files; no pop-up windows needed
+matplotlib.use("Agg")  # draw straight to files, no pop-up windows needed
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -10,7 +10,7 @@ from matplotlib.ticker import PercentFormatter, StrMethodFormatter
 INK = "#191919"            # text, frontier line and markers
 MUTED = "#666666"          # axis labels and ticks
 GRID = "#e6e6e6"
-SERIES = ["#257de0", "#f47230", "#00b894"]   # blue, orange, aqua
+SERIES = ["#257de0", "#f47230", "#00b894"]
 SHARPE_CMAP = LinearSegmentedColormap.from_list("sharpe", ["#cce3fd", "#519ced", "#0e3d7e"])
 
 
